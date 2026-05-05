@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Rahasia Untukmu</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #000000, #1a0000);
+  color: white;
+  overflow: hidden;
+}
+
+/* SLIDE */
+.slide {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+  animation: fade 1s;
+}
+
+.active { display: flex; }
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* BUTTON */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: crimson;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff4d6d;
+  transform: scale(1.05);
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* INPUT */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+/* MEDIA */
+img, video {
+  max-width: 260px;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+/* GLITCH TEXT */
+.glitch {
+  color: red;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% {opacity: 1;}
+  50% {opacity: 0.3;}
+  100% {opacity: 1;}
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: red;
+  top: -10px;
+  animation: fall linear infinite;
+  z-index: 999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* LOVE FALL */
+.love {
+  position: fixed;
+  color: pink;
+  font-size: 18px;
+  top: -10px;
+  animation: loveFall linear infinite;
+  z-index: 999;
+}
+
+@keyframes loveFall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* TEXT GLOW */
+p {
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+  <source src="d:\Downloads\Nadin Amizah - Kekal (Official Lyric Video) [pxis4fQVV-4].mp3">
+</audio>
+
+<!-- Tombol Floating Music Control -->
+<div style="position: fixed; top: 20px; right: 20px; z-index: 1000;">
+  <button id="toggleBtn" onclick="toggleMusik()" style="background: rgba(220, 20, 60, 0.6); padding: 5px 10px; font-size: 12px; margin: 0;">
+    Pause Music 🎵
+  </button>
+</div>
+
+<!-- UPDATE SLIDE 1 -->
+<div class="slide active">
+  <!-- Tambahkan foto pembuka di sini -->
+  <img src="d:\Downloads\WhatsApp Image 2026-05-06 at 04.30.44.jpeg" style="max-width: 200px; margin-bottom: 20px; border: 2px solid crimson;">
+  
+  <h1>🔒 Locked Message</h1>
+  <p>Only a special person can open this...</p>
+  <input type="password" id="kode" placeholder="Enter password">
+  <button onclick="cekKode()">Unlock</button>
+  <p id="error" class="glitch"></p>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <h1>You did it! 😊</h1>
+  <p>I knew it was you...</p>
+  <div class="btn-group">
+    <button onclick="prevSlide()">⬅ Back</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <img src="d:\Downloads\WhatsApp Image 2026-05-06 at 03.22.28.jpeg">
+  <p>You are more than you think ❤️</p>
+  <div class="btn-group">
+    <button onclick="prevSlide()">⬅ Back</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <video controls class="video-msg">
+    <source src="d:\Downloads\WhatsApp Video 2026-05-06 at 03.22.30.mp4" type="video/mp4">
+  </video>
+  <div class="btn-group">
+    <button onclick="prevSlide()">⬅ Back</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <p>
+    I want to be honest...<br>
+    From the start, I was already interested and liked you,<br>
+    but I never expected we’d get this close.<br><br>
+    Now... you are my goal.
+  </p>
+  <div class="btn-group">
+    <button onclick="prevSlide()">⬅ Back</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+  <img src="d:\Downloads\betris.jpeg">
+  <p>Simple, but sincere ❤️</p>
+  <div class="btn-group">
+    <button onclick="prevSlide()">⬅ Back</button>
+    <button onclick="nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 7 (CONGRATS) -->
+<div class="slide">
+  <video controls>
+    <source src="d:\Downloads\WhatsApp Video 2026-05-06 at 02.43.49.mp4" type="video/mp4">
+  </video>
+
+  <h2>Today, you've made everyone around you proud, especially me!</h2>
+
+  <p>
+    <strong>HUGE CONGRATULATIONS TO YOU! 🎉</strong><br><br>
+    Honestly, seeing everything you've achieved just makes me so incredibly proud.<br>
+    You are absolutely amazing, and the way you handle things leaves me in total awe.<br><br>
+
+    I just wanted to say...<br>
+    you are brilliant, you are talented, and you are truly one of a kind. ❤️<br><br>
+
+    I hope for every step you take forward,<br>
+    I’m still allowed to be right there by your side to cheer you on 😊
+  </p>
+
+  <div class="btn-group">
+    <button onclick="prevSlide()">⬅ Back</button>
+    <button onclick="startConfetti(); startLove(); nextSlide()">Next ➡</button>
+  </div>
+</div>
+
+<!-- SLIDE 8 FINAL -->
+<div class="slide">
+  <div id="wrapperSurat">
+    <img src="d:\Downloads\WhatsApp Image 2026-05-06 at 03.22.28 (2).jpeg">
+    <p>Of all the ways... maybe this is the best way I can express it.</p>
+    <button onclick="mulaiKetik()">✉️ Open Letter</button>
+  </div>
+
+  <div id="kertasSurat" style="display:none; background: #fdf6e3; color: #333; padding: 50px 30px 40px 60px; border-radius: 10px; width: 95%; max-width: 550px; height: 70vh; overflow-y: auto; box-shadow: 0 0 20px rgba(0,0,0,0.5); font-family: 'Courier New', monospace; text-align: left; position: relative; white-space: pre-wrap; scrollbar-width: thin;">
+    <div style="position: absolute; top: 0; left: 0; width: 20px; height: 100%; background-image: radial-gradient(circle, #1a0000 5px, transparent 6px); background-size: 20px 40px; background-repeat: repeat-y; background-position: center;"></div>
+    <p id="teksJalan" style="margin: 0; text-shadow: none; color: #333; line-height: 1.6;"></p>
+    <img src="thanks.gif" id="ttd" style="width: 150px; margin-top: 20px; display: none;">
+  </div>
+
+  <button onclick="prevSlide()" style="margin-top: 20px;">⬅ Back</button>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+const musik = document.getElementById("musik");
+
+function showSlide(i){
+  slides.forEach(s => s.classList.remove("active"));
+  slides[i].classList.add("active");
+}
+
+function nextSlide(){
+  if(current < slides.length - 1){
+    current++;
+    showSlide(current);
+  }
+}
+
+function prevSlide(){
+  if(current > 0){
+    // Reset tampilan surat jika kembali dari slide akhir
+    if(current === 7) {
+      document.getElementById("wrapperSurat").style.display = "block";
+      document.getElementById("kertasSurat").style.display = "none";
+      document.getElementById("teksJalan").innerHTML = "";
+      document.getElementById("ttd").style.display = "none";
+    }
+    current--;
+    showSlide(current);
+  }
+}
+
+function cekKode(){
+  let kode = document.getElementById("kode").value;
+  let error = document.getElementById("error");
+  if(kode.toLowerCase() === "alexa beatrice"){
+    current = 1;
+    showSlide(current);
+    error.innerText = "";
+  } else {
+    error.innerText = "Wrong password...";
+  }
+}
+
+/* LOGIKA SURAT MENGETIK */
+const isiSurat = `Surat Untuk "Rumah", Dari Aku yang Masih Belajar
+
+Halo Alexa Beatrice 😋🦋🩵
+
+Di sini kakak mau mulai dari mana ya…
+Oiya, kakak buat ulang ini di web. Sebelumnya sudah buat di kertas, tapi kakak kesel sendiri karena jelek sampai ngulang berkali-kali. Maaf ya kalau banyak yang nggak nyambung, karena sebenarnya lebih enak di kertas, tapi karena sudah terlanjur mau buat di web jadi agak aneh. Ada yang kakak kutip dari surat lama, ada juga yang dibuat dari awal.
+
+Tapi ternyata, dengan nulis seperti ini, kakak jadi sadar banyak hal. Dan jujur… banyak dari itu kakak pelajari dari kamu. Kamu ngajarin kakak lebih dari yang kamu tahu. 
+
+Dan dari situ juga, kakak sadar… selama ini kakak masih banyak kurangnya. Banyak hal yang kakak sesali. Tapi di balik itu semua, satu hal yang pasti: kehadiran kamu punya arti besar buat kakak.
+
+Ada satu hal yang mungkin terdengar sederhana… tentang warna biru.
+Sekarang kakak sadar, kakak suka warna biru itu karena kamu. Kamu yang tanpa sadar bikin kakak ngerti kalau ternyata dunia kakak itu bisa terasa “biru”. Sebelumnya, kakak nggak pernah benar-benar punya warna kesukaan. Bahkan kakak sempat ngerasa kehilangan arah. 
+
+Dan di tengah itu semua, kamu datang… dan tanpa kamu sadari, kamu ngingetin kakak lagi. Warna biru selalu ngingetin kakak sama satu cerita tentang Jiro dari film "The Wind Rises". Tentang perbedaan, tentang jarak, dan tentang seseorang yang tetap berarti. Kadang kakak ngerasa, sedikit banyak itu mirip dengan apa yang kakak rasain.
+
+Sebelum kakak cerita lebih jauh, ada satu hal yang harus kakak jelasin dulu. Tentang kenapa kakak sempat jaga jarak dari kamu. Bukan karena kakak nggak peduli. Justru karena kakak ngerasa… kakak nggak pantas buat kamu. 
+
+“I don’t deserve you.”
+
+Setelah semua yang pernah kakak lakuin, kakak jadi mikir kakak nggak layak. Kakak milih mundur pelan-pelan bukan karena mau pergi, tapi karena takut nyakitin kamu lagi, atau takut akhirnya kakak ditinggal lagi.
+
+Jujur, kakak sekarang sering resah, takut hampir tiap hari. Takut ditinggal lagi. Kamu pasti ngerti… dulu kakak pernah ditolak sama kamu, dan kakak paham karena kamu ngasih alasan yang jelas. Kakak maklumi itu. Tapi sekarang problem-nya ada di kakak.
+
+Kakak pernah ada di posisi di mana seseorang datang, ngasih harapan setinggi langit, tapi akhirnya kakak ditinggal sendirian. Sampai kakak pernah di titik paling rendah; nggak keluar rumah berbulan-bulan, anxiety, sampai panic attack. Pelan-pelan kakak bisa lewati dan belajar ikhlas, tapi itu mengubah kakak yang awalnya “secure” menjadi “avoidant”. Kakak jadi orang yang mudah berharap, tapi juga mudah takut.
+
+Lalu kamu muncul lagi. Dan kakak sadar… perasaan itu masih ada. 
+Kakak lagi berusaha balikin diri kakak, biar bisa jadi “secure” lagi. Karena jujur… kakak cuma pengen kamu jadi "rumah" itu.
+
+Masih ada rasa takut ditinggal lagi. Hal kecil aja kerasa. Denger kamu di podcast, kakak bahagia… tapi juga takut. Takut kalau suatu saat harus lihat kamu dengan orang lain. 
+
+Biarkan kakak menjaga semua ini sebagai rahasia paling manis. Kakak tidak meminta apa-apa. Cukup melihat, mengagumi, dan mendoakan. Tanpa mengikat, tanpa membebani, hanya menjaga. 
+
+Mungkin setelah ini, kakak akan belajar lebih sabar. Belajar menerima, menyimpan semuanya dengan tenang. Kakak masih berharap jalan kita sama. Tapi kalau pun berbeda, kakak cuma mau kamu tahu satu hal—kakak akan selalu peduli.
+
+Terima kasih, karena kamu selalu jadi bagian penting hidup kakak. Dan maaf… kakak sadarnya baru sekarang. Tentang warna biru itu, akan tetap jadi pengingat bahwa pernah—dan akan selalu ada—kamu di cerita hidup kakak.
+
+Temui aku di warna biru—warna yang kamu ciptakan untukku.
+
+And I just want you to know…
+I love you—dulu, sekarang, dan nanti.
+
+Jaga diri baik-baik ya.
+Semangat buat semua yang kamu jalanin ke depan.
+
+Kakak bakal selalu di sini, di dunia yang kamu buat untuk kakak.`;
+
+function mulaiKetik() {
+  document.getElementById("wrapperSurat").style.display = "none";
+  const kertas = document.getElementById("kertasSurat");
+  const target = document.getElementById("teksJalan");
+  kertas.style.display = "block";
+  
+  let i = 0;
+  target.innerHTML = ""; // Bersihkan teks sebelum mulai
+  function ketik() {
+    if (i < isiSurat.length) {
+      target.innerHTML += isiSurat.charAt(i);
+      i++;
+      kertas.scrollTop = kertas.scrollHeight; // Auto-scroll[cite: 3]
+      setTimeout(ketik, 30);
+    } else {
+      document.getElementById("ttd").style.display = "block";
+    }
+  }
+  ketik();
+}
+
+/* KONTROL MUSIK[cite: 3] */
+function toggleMusik() {
+  const btn = document.getElementById("toggleBtn");
+  if (musik.paused) {
+    musik.play();
+    btn.innerText = "Pause Music 🎵";
+  } else {
+    musik.pause();
+    btn.innerText = "Play Music 🎵";
+  }
+}
+
+document.querySelectorAll('video').forEach(vid => {
+  vid.onplay = () => { 
+    musik.pause(); 
+    document.getElementById("toggleBtn").innerText = "Play Music 🎵"; 
+  };
+  vid.onpause = () => { 
+    musik.play(); 
+    document.getElementById("toggleBtn").innerText = "Pause Music 🎵"; 
+  };
+});
+
+/* CONFETTI & LOVE */
+function startConfetti(){
+  for(let i=0;i<40;i++){
+    let conf = document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.animationDuration = (Math.random()*3+2)+"s";
+    conf.style.background = ["red","yellow","blue","pink"][Math.floor(Math.random()*4)];
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  }
+}
+
+function startLove(){
+  for(let i=0;i<20;i++){
+    let love = document.createElement("div");
+    love.classList.add("love");
+    love.innerText = "❤️";
+    love.style.left = Math.random()*100 + "vw";
+    love.style.animationDuration = (Math.random()*4+3)+"s";
+    document.body.appendChild(love);
+    setTimeout(()=>love.remove(),6000);
+  }
+}
+
+/* AUTOPLAY */
+document.body.addEventListener('click', () => {
+  if (musik.paused) musik.play();
+}, { once: true });
+</script>
+</body>
+</html>
